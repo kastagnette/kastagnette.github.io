@@ -14,8 +14,8 @@ const IndexPage = () => {
               <p className="font-sans text-center text-gray-700 text-xl md:text-4xl mt-2">Shoma Saito</p>
               <p className="font-sans text-center text-gray-600 font-light md:text-lg text-sm">@tantakan</p>
               <div className="flex flex-wrap flex-row self-center mt-8 md:mt-16">
-                <a className="mx-2" target="_blank" rel="noreferrer" href="https://twitter.com/tantakan_">
-                  <img className="w-6 md:w-8" alt="twitter" src="twitter_logo_icon_black.svg" />
+                <a className="mx-2" target="_blank" rel="noreferrer" href="https://x.com/tantakan_">
+                  <img className="w-6 md:w-8" alt="X" src="x_logo_icon_black.svg" />
                 </a>
                 <a className="mx-2" target="_blank" rel="noreferrer" href="https://www.facebook.com/shoma.saito.75">
                   <img className="w-6 md:w-8" alt="facebook" src="facebook_logo_icon_black.svg" />
@@ -34,8 +34,8 @@ const IndexPage = () => {
               <p className="font-sans text-center text-gray-200 text-xl md:text-4xl mt-2">Eri Saito</p>
               <p className="font-sans text-center text-gray-400 font-light md:text-lg text-sm">@music431per</p>
               <div className="flex flex-wrap flex-row self-center mt-8 md:mt-16">
-                <a className="mx-2" target="_blank" rel="noreferrer" href="https://twitter.com/music431per">
-                  <img className="w-6 md:w-8" alt="twitter" src="twitter_logo_icon_white.svg" />
+                <a className="mx-2" target="_blank" rel="noreferrer" href="https://x.com/music431per">
+                  <img className="w-6 md:w-8" alt="X" src="x_logo_icon_white.svg" />
                 </a>
                 <a className="mx-2" target="_blank" rel="noreferrer" href="https://www.facebook.com/music431per">
                   <img className="w-6 md:w-8" alt="facebook" src="facebook_logo_icon_white.svg" />
