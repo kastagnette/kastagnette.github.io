@@ -12,7 +12,7 @@ const IndexPage = () => {
             <div className="flex flex-col w-36 md:w-64">
               <img className="self-center w-24 h-24 md:w-36 md:h-36 rounded-full border-solid border-4 border-gray-200" alt="shoma" src="/shoma.jpeg" />
               <p className="font-sans text-center text-gray-700 text-xl md:text-4xl mt-2">Shoma Saito</p>
-              <p className="font-sans text-center text-gray-600 font-light md:text-lg text-sm">@tantakan</p>
+              <p className="font-sans text-center text-gray-600 font-light md:text-lg text-sm">@tantakan_</p>
               <div className="flex flex-wrap flex-row self-center mt-8 md:mt-16">
                 <a className="mx-2" target="_blank" rel="noreferrer" href="https://x.com/tantakan_">
                   <img className="w-6 md:w-8" alt="X" src="x_logo_icon_black.svg" />
