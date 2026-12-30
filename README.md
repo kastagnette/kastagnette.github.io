@@ -4,6 +4,8 @@
 
 ## 🚀 Quick start
 
+Requires Node.js 24 (see `.nvmrc`).
+
 1.  **Start developing.**
 
     ```shell
