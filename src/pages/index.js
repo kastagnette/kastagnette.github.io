@@ -5,7 +5,6 @@ import '../utils/global.css'
 const IndexPage = () => {
   return (
     <main className="overflow-hidden">
-      <title>Kastagnette</title>
       <div className="flex flex-wrap flex-row">
         <div className="flex flex-wrap flex-col content-end bg-gray-50 w-1/2">
           <div className="min-h-screen flex flex-wrap flex-row content-center">
@@ -53,3 +52,5 @@ const IndexPage = () => {
 }
 
 export default IndexPage
+
+export const Head = () => <title>Kastagnette</title>
