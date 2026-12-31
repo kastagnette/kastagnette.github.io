@@ -9,18 +9,18 @@ Requires Node.js 24 (see `.nvmrc`).
 1.  **Start developing.**
 
     ```shell
-    yarn
-    yarn develop
+    npm install
+    npm run dev
     ```
 
 1.  **Build.**
 
     ```shell
-    yarn build
+    npm run build
     ```
 
 1.  **Deploy.**
 
     ```shell
-    yarn deploy
+    npm run deploy
     ```
