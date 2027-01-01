@@ -1,0 +1,12 @@
+---
+import { Image } from "astro:assets";
+import { fallbackCover, type Post } from "../data/blog";
+interface Props { post: Post; class?: string; widths?: number[]; sizes?: string; eager?: boolean }
+const { post, class: cls = "", widths = [400, 800], sizes = "(min-width: 768px) 33vw, 50vw", eager = false } = Astro.props;
+const cover = post.data.cover;
+---
+{cover ? (
+  <Image src={cover} alt="" widths={widths} sizes={sizes} loading={eager ? "eager" : "lazy"} class={`object-cover ${cls}`} />
+) : (
+  <div aria-hidden="true" class={`bg-gradient-to-br ${fallbackCover(post.id)} ${cls}`}></div>
+)}

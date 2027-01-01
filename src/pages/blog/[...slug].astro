@@ -1,0 +1,37 @@
+---
+import { render } from "astro:content";
+import { getImage } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import BlogHeader from "../../components/BlogHeader.astro";
+import Cover from "../../components/Cover.astro";
+import { getPosts, formatDate, type Post } from "../../data/blog";
+import { personById } from "../../data/people";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props as { post: Post };
+const { Content } = await render(post);
+const a = personById(post.data.author);
+const og = post.data.cover ? (await getImage({ src: post.data.cover, width: 1200, format: "jpg" })).src : undefined;
+---
+<Base title={post.data.title} description={post.data.description ?? `${a.name} のブログ記事`} image={og} type="article">
+  <BlogHeader />
+  <article class="mx-auto max-w-3xl px-5 pt-8 pb-20">
+    <Cover post={post} eager widths={[800, 1600]} sizes="(min-width: 768px) 768px, 100vw" class="aspect-[16/9] w-full rounded-2xl md:rounded-3xl" />
+    <div class="mx-auto max-w-2xl">
+      <h1 class="mt-10 text-2xl leading-snug font-semibold tracking-tight md:text-4xl">{post.data.title}</h1>
+      <p class="mt-5 flex items-center gap-3 text-sm text-neutral-500">
+        <img src={a.photo} alt="" width="64" height="64" class="size-8 rounded-full object-cover" />
+        {a.name}<span class="text-neutral-300">·</span><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+        {post.data.draft && <span class="rounded-full bg-amber-100 px-2 py-0.5 text-xs text-amber-800">下書き</span>}
+      </p>
+      <div class="post-body mt-10"><Content /></div>
+      <footer class="mt-16 flex justify-between border-t border-neutral-200 pt-6 text-sm text-neutral-500">
+        <a href="/blog/" class="hover:text-neutral-900">← ブログ一覧へ</a>
+        <a href="/" class="hover:text-neutral-900">トップへ</a>
+      </footer>
+    </div>
+  </article>
+</Base>
