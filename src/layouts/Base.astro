@@ -1,0 +1,28 @@
+---
+import "../styles/global.css";
+interface Props { title?: string; description?: string; image?: string; type?: "website" | "article" }
+const { title, description = "Shoma Saito と Eri Saito のサイト", image, type = "website" } = Astro.props;
+const fullTitle = title ? `${title} | Kastagnette` : "Kastagnette";
+const url = new URL(Astro.url.pathname, Astro.site);
+const imageUrl = image ? new URL(image, Astro.site).href : undefined;
+---
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.ico" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <meta property="og:site_name" content="Kastagnette" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title ?? "Kastagnette"} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    {imageUrl && <meta property="og:image" content={imageUrl} />}
+    <meta name="twitter:card" content={imageUrl ? "summary_large_image" : "summary"} />
+  </head>
+  <body class="bg-[#f6f4f1] font-sans text-neutral-900 antialiased">
+    <slot />
+  </body>
+</html>
